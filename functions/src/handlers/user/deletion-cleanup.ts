@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as admin from "firebase-admin";
 
 /**
@@ -96,7 +97,7 @@ async function removeFromFriendLists(userId: string) {
   const profileDocs = snapshot.docs.filter((doc) => doc.id === "profile");
   await commitBatches(profileDocs, (batch, doc) => {
     batch.update(doc.ref, {
-      friends: admin.firestore.FieldValue.arrayRemove(userId),
+      friends: FieldValue.arrayRemove(userId),
     });
   });
 }

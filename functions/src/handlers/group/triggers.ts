@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import * as admin from "firebase-admin";
 
@@ -26,7 +27,7 @@ export const onGroupCreated = onDocumentCreated({
       .collection("private")
       .doc("profile")
       .update({
-        groups: admin.firestore.FieldValue.arrayUnion(groupId)
+        groups: FieldValue.arrayUnion(groupId)
       });
 
     console.log(`Successfully added group ${groupId} to user ${creatorId}"s groups list`);

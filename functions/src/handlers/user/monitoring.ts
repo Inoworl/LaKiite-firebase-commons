@@ -1,3 +1,4 @@
+import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v2/scheduler";
 import * as admin from "firebase-admin";
 
@@ -27,8 +28,8 @@ export const batchProcessMonitoring = functions.onSchedule(
         .firestore()
         .collection("user_update_history")
         .where("isProcessed", "==", false)
-        .where("updatedAt", ">=", admin.firestore.Timestamp.fromDate(yesterday))
-        .where("updatedAt", "<", admin.firestore.Timestamp.fromDate(today))
+        .where("updatedAt", ">=", Timestamp.fromDate(yesterday))
+        .where("updatedAt", "<", Timestamp.fromDate(today))
         .count()
         .get();
 
@@ -37,8 +38,8 @@ export const batchProcessMonitoring = functions.onSchedule(
         .firestore()
         .collection("user_update_history")
         .where("retryCount", ">=", 3)
-        .where("updatedAt", ">=", admin.firestore.Timestamp.fromDate(yesterday))
-        .where("updatedAt", "<", admin.firestore.Timestamp.fromDate(today))
+        .where("updatedAt", ">=", Timestamp.fromDate(yesterday))
+        .where("updatedAt", "<", Timestamp.fromDate(today))
         .count()
         .get();
 
@@ -47,8 +48,8 @@ export const batchProcessMonitoring = functions.onSchedule(
         .firestore()
         .collection("user_update_history")
         .where("isProcessed", "==", true)
-        .where("updatedAt", ">=", admin.firestore.Timestamp.fromDate(yesterday))
-        .where("updatedAt", "<", admin.firestore.Timestamp.fromDate(today))
+        .where("updatedAt", ">=", Timestamp.fromDate(yesterday))
+        .where("updatedAt", "<", Timestamp.fromDate(today))
         .count()
         .get();
 
@@ -104,7 +105,7 @@ async function sendAdminAlert(data: Record<string, unknown>) {
     // アラート情報をFirestoreに保存
     await admin.firestore().collection("admin_alerts").add({
       ...data,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      createdAt: FieldValue.serverTimestamp(),
       type: data.type || "batch_process_alert",
       severity: data.failedCount && (data.failedCount as number) > 0 ? "high" : "medium",
     });
@@ -126,7 +127,7 @@ async function saveBatchStats(stats: Record<string, unknown>) {
   try {
     await admin.firestore().collection("batch_process_stats").add({
       ...stats,
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      createdAt: FieldValue.serverTimestamp(),
     });
 
     console.log("バッチ処理統計を保存:", stats);

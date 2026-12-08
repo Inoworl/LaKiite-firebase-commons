@@ -1,11 +1,12 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as admin from "firebase-admin";
 
 export interface ScheduleDigestSettingsData {
   enabled: boolean;
   notifyHour: number;
   lastSentDate: string | null;
-  createdAt: admin.firestore.FieldValue;
-  updatedAt: admin.firestore.FieldValue;
+  createdAt: FieldValue;
+  updatedAt: FieldValue;
 }
 
 export function buildDefaultScheduleDigestSettings(): ScheduleDigestSettingsData {
@@ -13,8 +14,8 @@ export function buildDefaultScheduleDigestSettings(): ScheduleDigestSettingsData
     enabled: true,
     notifyHour: 8,
     lastSentDate: null,
-    createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    createdAt: FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
   };
 }
 

@@ -7,12 +7,12 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "emulator:start": "firebase emulators:start --only firestore,storage",
-    "emulator:test": "firebase emulators:exec --only firestore,storage 'sleep 3 && npm test'",
-    "emulator:test:ci": "firebase emulators:exec --only firestore,storage --project demo-test 'sleep 5 && npm test'",
+    "emulator:start": "npx --yes firebase-tools@15.38.1 emulators:start --only firestore,storage",
+    "emulator:test": "npx --yes firebase-tools@15.38.1 emulators:exec --only firestore,storage 'sleep 3 && npm test'",
+    "emulator:test:ci": "npx --yes firebase-tools@15.38.1 emulators:exec --only firestore,storage --project demo-test 'sleep 5 && npm test'",
     "functions:build": "npm --prefix functions run build",
     "functions:lint": "npm --prefix functions run lint",
-    "functions:test": "npm --prefix functions run test:node20",
+    "functions:test": "npm --prefix functions run test:node24",
     "deploy:functions:dev": "npm --prefix functions run deploy:functions:dev",
     "deploy:functions:prod": "npm --prefix functions run deploy:functions:prod",
     "deploy:rules:dev": "npm --prefix functions run deploy:rules:dev",
@@ -21,16 +21,16 @@
     "deploy:indexes:prod": "npm --prefix functions run deploy:indexes:prod",
     "set:app-version:dev": "node scripts/set-app-version.js dev",
     "set:app-version:prod": "node scripts/set-app-version.js prod",
-    "backfill:reserved-search-ids:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && node scripts/backfill-reserved-search-ids.js dev'",
-    "backfill:reserved-search-ids:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && node scripts/backfill-reserved-search-ids.js prod'",
-    "backfill:reserved-search-ids:dev:apply": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && node scripts/backfill-reserved-search-ids.js dev --apply'",
-    "backfill:reserved-search-ids:prod:apply": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && node scripts/backfill-reserved-search-ids.js prod --apply'",
+    "backfill:reserved-search-ids:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && node scripts/backfill-reserved-search-ids.js dev'",
+    "backfill:reserved-search-ids:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && node scripts/backfill-reserved-search-ids.js prod'",
+    "backfill:reserved-search-ids:dev:apply": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && node scripts/backfill-reserved-search-ids.js dev --apply'",
+    "backfill:reserved-search-ids:prod:apply": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && node scripts/backfill-reserved-search-ids.js prod --apply'",
     "logs:functions:dev": "npm --prefix functions run logs:dev",
     "logs:functions:prod": "npm --prefix functions run logs:prod"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.1",
-    "firebase": "^12.13.0",
+    "firebase": "^12.19.0",
     "jest": "^29.7.0"
   },
   "jest": {
@@ -42,5 +42,10 @@
     "maxWorkers": 1,
     "forceExit": true,
     "detectOpenHandles": true
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    }
   }
 }

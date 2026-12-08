@@ -1,3 +1,4 @@
+import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v2/scheduler";
 import * as admin from "firebase-admin";
 import { syncUserProfileSnapshots } from "./profile-sync";
@@ -8,7 +9,7 @@ export interface UserUpdateData {
   fieldName: string;
   oldValue: string;
   newValue: string;
-  updatedAt: admin.firestore.Timestamp | Date;
+  updatedAt: Timestamp | Date;
   isProcessed: boolean;
   retryCount: number;
 }
@@ -123,7 +124,7 @@ export function getLatestUpdates(updates: UserUpdateData[]): Record<string, stri
   const latest: Record<string, Date | string> = {};
 
   updates.forEach((update) => {
-    const updateTime = update.updatedAt instanceof admin.firestore.Timestamp
+    const updateTime = update.updatedAt instanceof Timestamp
       ? update.updatedAt.toDate()
       : update.updatedAt;
     const fieldDateKey = update.fieldName + "_date";
@@ -152,7 +153,7 @@ export function getLatestUpdates(updates: UserUpdateData[]): Record<string, stri
  */
 async function markAsProcessed(updates: UserUpdateData[]) {
   const batch = admin.firestore().batch();
-  const now = admin.firestore.FieldValue.serverTimestamp();
+  const now = FieldValue.serverTimestamp();
 
   updates.forEach((update) => {
     const ref = admin
@@ -181,7 +182,7 @@ async function incrementRetryCount(updates: UserUpdateData[], errorMessage: stri
       .collection("user_update_history")
       .doc(update.id);
     batch.update(ref, {
-      retryCount: admin.firestore.FieldValue.increment(1),
+      retryCount: FieldValue.increment(1),
       errorMessage: errorMessage.substring(0, 500), // エラーメッセージを制限
     });
   });
