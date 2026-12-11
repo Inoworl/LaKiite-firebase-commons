@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
 import * as admin from "firebase-admin";
 import * as functions from "firebase-functions/v2/firestore";
@@ -183,11 +184,11 @@ export async function grantPendingScheduleAccessForUser({
     batch.update(scheduleDoc.ref, {
       [`encryptedKeys.${userId}`]: recipientEncryptedKey,
       [`pendingEncryptedRecipients.${userId}`]:
-        admin.firestore.FieldValue.delete(),
+        FieldValue.delete(),
       pendingEncryptedRecipientIds:
-        admin.firestore.FieldValue.arrayRemove(userId),
-      visibleTo: admin.firestore.FieldValue.arrayUnion(userId),
-      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        FieldValue.arrayRemove(userId),
+      visibleTo: FieldValue.arrayUnion(userId),
+      updatedAt: FieldValue.serverTimestamp(),
     });
     batchCount++;
     updated++;

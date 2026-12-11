@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import { onDocumentUpdated } from "firebase-functions/v2/firestore";
 import * as admin from "firebase-admin";
 
@@ -63,13 +64,13 @@ async function handleFriendRequestAccepted(sendUserId: string, receiveUserId: st
   // sendUserIdのユーザーのfriends配列にreceiveUserIdを追加
   const sendUserRef = db.doc(`users/${sendUserId}/private/profile`);
   batch.update(sendUserRef, {
-    friends: admin.firestore.FieldValue.arrayUnion(receiveUserId),
+    friends: FieldValue.arrayUnion(receiveUserId),
   });
 
   // receiveUserIdのユーザーのfriends配列にsendUserIdを追加
   const receiveUserRef = db.doc(`users/${receiveUserId}/private/profile`);
   batch.update(receiveUserRef, {
-    friends: admin.firestore.FieldValue.arrayUnion(sendUserId),
+    friends: FieldValue.arrayUnion(sendUserId),
   });
 
   // バッチ処理を実行
@@ -86,13 +87,13 @@ async function handleGroupInvitationAccepted(userId: string, groupId: string) {
   // グループのmemberIds配列にユーザーを追加
   const groupRef = db.doc(`groups/${groupId}`);
   batch.update(groupRef, {
-    memberIds: admin.firestore.FieldValue.arrayUnion(userId),
+    memberIds: FieldValue.arrayUnion(userId),
   });
 
   // ユーザーのgroups配列にグループを追加
   const userRef = db.doc(`users/${userId}/private/profile`);
   batch.update(userRef, {
-    groups: admin.firestore.FieldValue.arrayUnion(groupId),
+    groups: FieldValue.arrayUnion(groupId),
   });
 
   // バッチ処理を実行

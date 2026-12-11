@@ -34,7 +34,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [24.x]
 
     steps:
       - name: Checkout repository
@@ -51,7 +51,7 @@ jobs:
 
       - name: Setup Firebase CLI
         run: |
-          npm install -g firebase-tools
+          npm install -g firebase-tools@15.38.1
           firebase --version
 
       - name: Setup Java for Firebase Emulator
@@ -135,7 +135,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [24.x]
 
     steps:
       - name: Checkout repository
@@ -150,6 +150,10 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        working-directory: functions
+
+      - name: Audit deployed Functions dependencies
+        run: npm audit --omit=dev --audit-level=high
         working-directory: functions
 
       - name: Lint Functions
@@ -175,7 +179,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           cache: "npm"
 
       - name: Install dependencies
@@ -251,7 +255,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           cache: "npm"
 
       - name: Install dependencies
@@ -262,7 +266,7 @@ jobs:
         working-directory: functions
 
       - name: Setup Firebase CLI
-        run: npm install -g firebase-tools
+        run: npm install -g firebase-tools@15.38.1
 
       - name: Validate Firebase deployment configuration
         run: |

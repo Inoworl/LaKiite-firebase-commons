@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as admin from "firebase-admin";
 
 interface PrivateProfileSnapshot {
@@ -87,7 +88,7 @@ async function removeFromFriendPrivateProfile(userId: string, friendId: string) 
   }
 
   await profileRef.update({
-    friends: admin.firestore.FieldValue.arrayRemove(userId),
+    friends: FieldValue.arrayRemove(userId),
   });
 }
 
@@ -135,7 +136,7 @@ async function removeMemberFromListDocs(
   const batch = admin.firestore().batch();
   targetDocs.forEach((doc) => {
     batch.update(doc.ref, {
-      memberIds: admin.firestore.FieldValue.arrayRemove(memberId),
+      memberIds: FieldValue.arrayRemove(memberId),
     });
   });
   await batch.commit();
@@ -152,7 +153,7 @@ async function removeMemberFromVisibleToDocs(
   const batch = admin.firestore().batch();
   docs.forEach((doc) => {
     batch.update(doc.ref, {
-      visibleTo: admin.firestore.FieldValue.arrayRemove(memberId),
+      visibleTo: FieldValue.arrayRemove(memberId),
     });
   });
   await batch.commit();

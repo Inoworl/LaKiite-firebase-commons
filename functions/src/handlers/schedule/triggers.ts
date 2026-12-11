@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v2/firestore";
 import * as admin from "firebase-admin";
 import { normalizeScheduleVisibilityForDocument } from "../list/utils";
@@ -54,8 +55,8 @@ export const onCreateReaction = functions.onDocumentCreated({
       .collection("schedules")
       .doc(scheduleId)
       .update({
-        "reactionCount": admin.firestore.FieldValue.increment(1),
-        "updatedAt": admin.firestore.FieldValue.serverTimestamp()
+        "reactionCount": FieldValue.increment(1),
+        "updatedAt": FieldValue.serverTimestamp()
       });
 
     console.log(`スケジュール(${scheduleId})のリアクション数を増加しました`);
@@ -82,8 +83,8 @@ export const onDeleteReaction = functions.onDocumentDeleted({
       .collection("schedules")
       .doc(scheduleId)
       .update({
-        "reactionCount": admin.firestore.FieldValue.increment(-1),
-        "updatedAt": admin.firestore.FieldValue.serverTimestamp()
+        "reactionCount": FieldValue.increment(-1),
+        "updatedAt": FieldValue.serverTimestamp()
       });
 
     console.log(`スケジュール(${scheduleId})のリアクション数を減少しました`);
@@ -109,8 +110,8 @@ export const onCreateComment = functions.onDocumentCreated({
       .collection("schedules")
       .doc(scheduleId)
       .update({
-        "commentCount": admin.firestore.FieldValue.increment(1),
-        "updatedAt": admin.firestore.FieldValue.serverTimestamp()
+        "commentCount": FieldValue.increment(1),
+        "updatedAt": FieldValue.serverTimestamp()
       });
 
     console.log(`スケジュール(${scheduleId})のコメント数を増加しました`);
@@ -136,8 +137,8 @@ export const onDeleteComment = functions.onDocumentDeleted({
       .collection("schedules")
       .doc(scheduleId)
       .update({
-        "commentCount": admin.firestore.FieldValue.increment(-1),
-        "updatedAt": admin.firestore.FieldValue.serverTimestamp()
+        "commentCount": FieldValue.increment(-1),
+        "updatedAt": FieldValue.serverTimestamp()
       });
 
     console.log(`スケジュール(${scheduleId})のコメント数を減少しました`);

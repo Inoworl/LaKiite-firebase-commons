@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as admin from "firebase-admin";
 import {
   parseMigrationPrivateKeySecret,
@@ -80,7 +81,7 @@ export async function backfillAllScheduleVisibility(): Promise<{
     if (!arraysEqual([...nextVisibleTo].sort(), [...currentVisibleTo].sort())) {
       batch.update(scheduleDoc.ref, {
         visibleTo: nextVisibleTo,
-        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
       });
       batchCount++;
       updated++;
@@ -207,7 +208,7 @@ async function buildScheduleVisibilityUpdate({
   );
   const updateData: admin.firestore.UpdateData<admin.firestore.DocumentData> = {
     visibleTo: intendedVisibleTo,
-    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    updatedAt: FieldValue.serverTimestamp(),
   };
 
   if (nextScheduleData.encrypted === true) {
@@ -223,7 +224,7 @@ async function buildScheduleVisibilityUpdate({
   }
 
   if (removeListId) {
-    updateData.sharedLists = admin.firestore.FieldValue.arrayRemove(
+    updateData.sharedLists = FieldValue.arrayRemove(
       removeListId
     );
   }
@@ -361,8 +362,8 @@ async function buildEncryptedScheduleAccessUpdate({
     );
   } else if (pendingUserIds.size === 0) {
     updateData.pendingEncryptedRecipientIds =
-      admin.firestore.FieldValue.delete();
-    updateData.pendingEncryptedRecipients = admin.firestore.FieldValue.delete();
+      FieldValue.delete();
+    updateData.pendingEncryptedRecipients = FieldValue.delete();
   }
 
   return updateData;

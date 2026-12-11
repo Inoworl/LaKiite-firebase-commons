@@ -1,40 +1,42 @@
 {
   "name": "functions",
   "scripts": {
+    "firebase": "npx --yes firebase-tools@15.38.1",
     "lint": "eslint --ext .js,.ts .",
     "build": "tsc",
     "build:watch": "tsc --watch",
-    "serve": "npm run build && firebase emulators:start --only functions",
-    "shell": "npm run build && firebase functions:shell",
+    "serve": "npm run build && npm run firebase -- emulators:start --only functions",
+    "shell": "npm run build && npm run firebase -- functions:shell",
     "start": "npm run shell",
-    "use:dev": "firebase use dev",
-    "use:prod": "firebase use prod",
+    "use:dev": "npm run firebase -- use dev",
+    "use:prod": "npm run firebase -- use prod",
     "deploy": "npm run deploy:functions:dev",
-    "deploy:functions:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only functions --project dev'",
-    "deploy:functions:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only functions --project prod'",
-    "deploy:rules:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only firestore:rules,storage --project dev'",
-    "deploy:rules:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only firestore:rules,storage --project prod'",
-    "deploy:indexes:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only firestore:indexes --project dev'",
-    "deploy:indexes:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase deploy --only firestore:indexes --project prod'",
-    "logs:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase functions:log --project dev'",
-    "logs:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && firebase functions:log --project prod'",
-    "logs": "firebase functions:log",
+    "deploy:functions:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only functions --project dev'",
+    "deploy:functions:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only functions --project prod'",
+    "deploy:rules:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only firestore:rules,storage --project dev'",
+    "deploy:rules:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only firestore:rules,storage --project prod'",
+    "deploy:indexes:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only firestore:indexes --project dev'",
+    "deploy:indexes:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- deploy --only firestore:indexes --project prod'",
+    "logs:dev": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- functions:log --project dev'",
+    "logs:prod": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run firebase -- functions:log --project prod'",
+    "logs": "npm run firebase -- functions:log",
     "test": "npm run build && mocha lib/test/**/*.test.js",
-    "test:node20": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 20.9.0 >/dev/null && npm run build && ./node_modules/.bin/mocha lib/test/**/*.test.js'",
+    "test:node24": "bash -lc 'unset npm_config_prefix && . \"$HOME/.nvm/nvm.sh\" && nvm use 24 >/dev/null && npm run build && ./node_modules/.bin/mocha lib/test/**/*.test.js'",
     "test:watch": "npm run build:watch & mocha lib/test/**/*.test.js --watch"
   },
   "engines": {
-    "node": "20"
+    "node": "24"
   },
   "main": "lib/index.js",
   "dependencies": {
-    "firebase-admin": "^13.1.0",
-    "firebase-functions": "^6.3.1",
+    "firebase-admin": "^13.10.0",
+    "firebase-functions": "^7.4.0",
     "tweetnacl": "^1.0.3"
   },
   "devDependencies": {
     "@types/chai": "^4.3.11",
     "@types/mocha": "^10.0.10",
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^5.12.0",
     "@typescript-eslint/parser": "^5.12.0",
     "chai": "^4.3.10",
@@ -43,7 +45,10 @@
     "eslint-plugin-import": "^2.25.4",
     "firebase-functions-test": "^3.1.0",
     "mocha": "^11.0.1",
-    "typescript": "^4.9.0"
+    "typescript": "~5.9.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "uuid@9": "11.1.1"
+  }
 }

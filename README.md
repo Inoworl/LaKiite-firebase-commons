@@ -21,7 +21,7 @@ npm --prefix functions install
 ### 2. Firebase CLI のインストール
 
 ```bash
-npm install -g firebase-tools
+npm install -g firebase-tools@15.38.1
 ```
 
 ### 3. Firestore エミュレーターのセットアップ
@@ -78,9 +78,9 @@ npm run logs:functions:dev
 npm run logs:functions:prod
 ```
 
-FunctionsはNode.js 20で動作します。deploy/test scriptはZENと同様に `nvm use 20.9.0` を実行してからFirebase CLIを呼び出します。
+Functions は Node.js 24 で動作します。デプロイ・テスト用のスクリプトは `nvm use 24` を実行してからFirebase CLIを呼び出します。
 
-ローカルのNodeが20以外の場合も、Functionsテストは以下で実行してください。
+ローカルのNodeが24以外の場合も、Functionsテストは以下で実行してください。
 
 ```bash
 npm run functions:test

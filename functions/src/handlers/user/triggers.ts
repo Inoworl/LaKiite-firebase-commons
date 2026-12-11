@@ -1,3 +1,4 @@
+import { FieldValue } from "firebase-admin/firestore";
 import * as functions from "firebase-functions/v2/firestore";
 import * as admin from "firebase-admin";
 import { cleanupRetiredUserReferences } from "./deletion-cleanup";
@@ -64,7 +65,7 @@ export const onUserUpdate = functions.onDocumentUpdated(
           .doc(update.id);
         batch.set(historyRef, {
           ...update,
-          updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
         });
       });
       await batch.commit();
